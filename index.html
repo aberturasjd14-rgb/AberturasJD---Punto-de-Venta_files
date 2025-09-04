@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AberturasJD - Punto de Venta</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+    <div class="container">
+        <div class="window" id="products-window">
+            <h2>Lista de Productos</h2>
+            <input type="text" id="productSearchList" onkeyup="filterProductList()" placeholder="Buscar producto...">
+            <table id="products-table">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Precio</th>
+                    </tr>
+                </thead>
+                <tbody id="products-list-body"></tbody>
+            </table>
+        </div>
+
+        <div class="window" id="order-window">
+            <h2>Orden de Compra</h2>
+            
+            <div class="client-info">
+                <label>Fecha: <input type="date" id="order-date"></label>
+                <label>Nombre: <input type="text" id="client-name"></label>
+                <label>Teléfono: <input type="text" id="client-phone"></label>
+                <label>Dirección: <input type="text" id="client-address"></label>
+            </div>
+
+            <div class="search-container">
+                <label for="order-search">Buscar producto para agregar:</label>
+                <input type="text" id="order-search" placeholder="Escribe el nombre del producto...">
+                <div id="search-results"></div>
+            </div>
+
+            <table id="order-table">
+                <thead>
+                    <tr>
+                        <th>Cantidad</th>
+                        <th>Producto</th>
+                        <th>Precio Unitario</th>
+                        <th>Total</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="order-body"></tbody>
+            </table>
+
+            <div class="totals">
+                <div class="total-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">$0.00</span>
+                </div>
+                <div class="total-row">
+                    <label for="deposit">Seña del cliente:</label>
+                    <input type="number" id="deposit" placeholder="0.00">
+                </div>
+                <div class="total-row grand-total">
+                    <span>TOTAL A ABONAR:</span>
+                    <span id="total-due">$0.00</span>
+                </div>
+            </div>
+
+            <button onclick="downloadOrder()">Descargar Orden</button>
+            <button onclick="window.print()">Imprimir Ticket</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
